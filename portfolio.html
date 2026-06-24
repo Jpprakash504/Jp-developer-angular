@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jaya Prakash M — Angular Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0e1a;
+    --bg2: #0f1525;
+    --bg3: #141b30;
+    --card: #111827;
+    --border: rgba(99, 179, 237, 0.12);
+    --border2: rgba(99, 179, 237, 0.25);
+    --accent: #63b3ed;
+    --accent2: #a78bfa;
+    --accent3: #34d399;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --muted2: #94a3b8;
+    --red: #f87171;
+    --yellow: #fbbf24;
+    --green: #34d399;
+    --font: 'Space Grotesk', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 60px;
+    background: rgba(10, 14, 26, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-logo span { color: var(--muted2); }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+    font-family: var(--mono);
+    color: var(--muted2);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 6rem 2.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(99,179,237,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(99,179,237,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(99,179,237,0.07) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 900px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    background: rgba(99,179,237,0.08);
+    border: 1px solid rgba(99,179,237,0.2);
+    border-radius: 4px;
+    padding: 6px 14px;
+    margin-bottom: 2rem;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent3);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  .hero-name {
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+    color: #fff;
+  }
+
+  .hero-name .accent-line {
+    display: block;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-title {
+    font-family: var(--mono);
+    font-size: 1rem;
+    color: var(--muted2);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title .bracket { color: var(--accent2); }
+  .hero-title .keyword { color: var(--accent); }
+  .hero-title .string { color: var(--accent3); }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted2);
+    max-width: 520px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 26px;
+    background: var(--accent);
+    color: #0a0e1a;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-primary:hover { background: #93c5fd; transform: translateY(-1px); }
+
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 26px;
+    border: 1px solid var(--border2);
+    color: var(--muted2);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-socials {
+    display: flex; gap: 1rem; align-items: center; margin-top: 3rem;
+  }
+
+  .social-link {
+    display: flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: all 0.2s;
+  }
+
+  .social-link:hover { border-color: var(--accent); color: var(--accent); }
+
+  .social-link svg { width: 16px; height: 16px; fill: currentColor; }
+
+  /* SECTIONS */
+  section { padding: 5rem 2.5rem; }
+
+  .section-inner { max-width: 900px; margin: 0 auto; }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--border2);
+  }
+
+  .section-title {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 3rem;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  /* ABOUT */
+  #about { background: var(--bg2); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--muted2);
+    line-height: 1.9;
+    margin-bottom: 1.2rem;
+    font-size: 0.97rem;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    transition: border-color 0.2s;
+  }
+
+  .stat-card:hover { border-color: var(--border2); }
+
+  .stat-num {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-family: var(--mono);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--bg); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+
+  .skill-chip {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    font-size: 0.88rem;
+    color: var(--muted2);
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .skill-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .skill-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dot-blue { background: var(--accent); }
+  .dot-purple { background: var(--accent2); }
+  .dot-green { background: var(--accent3); }
+  .dot-yellow { background: var(--yellow); }
+
+  /* PROJECTS */
+  #projects { background: var(--bg2); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .project-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-3px);
+  }
+
+  .project-card:hover::before { opacity: 1; }
+
+  .project-num {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+    opacity: 0.7;
+  }
+
+  .project-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .project-desc {
+    font-size: 0.85rem;
+    color: var(--muted2);
+    line-height: 1.75;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-tags {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    background: rgba(99,179,237,0.08);
+    border: 1px solid rgba(99,179,237,0.15);
+    border-radius: 4px;
+    padding: 3px 10px;
+    letter-spacing: 0.03em;
+  }
+
+  .tag.purple {
+    color: var(--accent2);
+    background: rgba(167,139,250,0.08);
+    border-color: rgba(167,139,250,0.15);
+  }
+
+  /* EXPERIENCE */
+  #experience { background: var(--bg); }
+
+  .exp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    position: relative;
+  }
+
+  .exp-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap; gap: 1rem;
+  }
+
+  .exp-role {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .exp-company {
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
+
+  .exp-badge {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent3);
+    background: rgba(52,211,153,0.1);
+    border: 1px solid rgba(52,211,153,0.2);
+    border-radius: 4px;
+    padding: 4px 12px;
+    white-space: nowrap;
+  }
+
+  .exp-items {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.75rem;
+  }
+
+  .exp-items li {
+    display: flex; gap: 12px;
+    font-size: 0.88rem;
+    color: var(--muted2);
+    line-height: 1.7;
+  }
+
+  .exp-items li::before {
+    content: '→';
+    color: var(--accent);
+    font-family: var(--mono);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* CONTACT */
+  #contact { background: var(--bg2); }
+
+  .contact-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 3rem;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contact-card h3 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.75rem;
+  }
+
+  .contact-card p {
+    color: var(--muted2);
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+  }
+
+  .contact-links {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: flex; align-items: center; gap: 8px;
+    padding: 11px 22px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted2);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+
+  .contact-link svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 2.5rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.25rem; }
+    #hero { padding: 5rem 1.25rem 3rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .contact-card { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><span>~/</span>jaya-prakash</div>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">Available for new roles</div>
+    <h1 class="hero-name">
+      Jaya<br>
+      <span class="accent-line">Prakash M.</span>
+    </h1>
+    <div class="hero-title">
+      <span class="bracket">&lt;</span><span class="keyword">FrontEndDeveloper</span>
+      <span class="string">&nbsp;framework=</span><span class="bracket">"</span><span class="keyword">Angular</span><span class="bracket">"</span>&nbsp;<span class="string">experience=</span><span class="bracket">"</span><span class="accent3">3.5yrs</span><span class="bracket">"</span>&nbsp;<span class="bracket">/&gt;</span>
+    </div>
+    <p class="hero-desc">
+      Building fast, scalable, and user-focused Angular applications. Specializing in reusable components, state management with NgRx, and RESTful API integration.
+    </p>
+    <div class="hero-actions">
+      <a href="Jayapraksh_3.5 Years_Angular_developer_Resume.pdf" class="btn-primary" download>
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M8 12l-4-4h2.5V4h3v4H12L8 12zm-5 2h10v-1.5H3V14z"/></svg>
+        Download Resume
+      </a>
+      <a href="#contact" class="btn-secondary">Get in touch →</a>
+    </div>
+    <div class="hero-socials">
+      <a href="https://github.com/Jpprakash504" target="_blank" class="social-link" aria-label="GitHub">
+        <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/jaya-prakash-mt" target="_blank" class="social-link" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+      </a>
+      <a href="https://wa.me/919042591469?text=Hi%20Prakash" target="_blank" class="social-link" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">01 — about me</div>
+    <h2 class="section-title">Who I am</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a Front End Developer with 3.5 years of hands-on experience building enterprise-grade Angular applications. Currently part of the team at <strong style="color:#e2e8f0">Oasys Cybernetics</strong>, Chennai, where I contribute to complex government and healthcare systems used at scale.</p>
+        <p>I graduated from Oasys Institute of Technology, Pulivalam in 2019 and quickly moved into building production applications. I'm passionate about writing clean, maintainable code and building interfaces that are both performant and intuitive.</p>
+        <p>Beyond code, I focus on component architecture, Agile collaboration, and staying current with the Angular ecosystem — from Signals to standalone components.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">3.5</div>
+          <div class="stat-label">Years experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" style="color: var(--accent2);">2+</div>
+          <div class="stat-label">Major projects</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" style="color: var(--accent3);">13+</div>
+          <div class="stat-label">Technologies</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" style="color: var(--yellow);">2019</div>
+          <div class="stat-label">B.E. graduate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">02 — skills</div>
+    <h2 class="section-title">Tech stack</h2>
+    <div class="skills-grid">
+      <div class="skill-chip"><span class="skill-dot dot-blue"></span>Angular</div>
+      <div class="skill-chip"><span class="skill-dot dot-yellow"></span>JavaScript</div>
+      <div class="skill-chip"><span class="skill-dot dot-blue"></span>TypeScript</div>
+      <div class="skill-chip"><span class="skill-dot dot-yellow"></span>HTML</div>
+      <div class="skill-chip"><span class="skill-dot dot-blue"></span>CSS / Bootstrap</div>
+      <div class="skill-chip"><span class="skill-dot dot-green"></span>Node.js</div>
+      <div class="skill-chip"><span class="skill-dot dot-purple"></span>NgRx</div>
+      <div class="skill-chip"><span class="skill-dot dot-purple"></span>Signals</div>
+      <div class="skill-chip"><span class="skill-dot dot-yellow"></span>REST APIs</div>
+      <div class="skill-chip"><span class="skill-dot dot-green"></span>Git / GitHub</div>
+      <div class="skill-chip"><span class="skill-dot dot-blue"></span>GitLab</div>
+      <div class="skill-chip"><span class="skill-dot dot-purple"></span>Postman</div>
+      <div class="skill-chip"><span class="skill-dot dot-green"></span>Swagger</div>
+      <div class="skill-chip"><span class="skill-dot dot-yellow"></span>JIRA</div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">03 — projects</div>
+    <h2 class="section-title">What I've built</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-num">// PROJECT_01</div>
+        <div class="project-name">Integrated Excise Supply Chain Management System</div>
+        <div class="project-desc">
+          Enterprise-grade solution for tracking product authenticity across the entire Uttar Pradesh Excise Supply Chain — covering manufacturers, government departments, distributors, and consumers.
+        </div>
+        <ul style="list-style:none; margin-bottom: 1.25rem; display:flex; flex-direction:column; gap:6px;">
+          <li style="font-size:0.82rem; color:var(--muted2); display:flex; gap:8px;"><span style="color:var(--accent3);">✓</span> Product request &amp; approval workflows</li>
+          <li style="font-size:0.82rem; color:var(--muted2); display:flex; gap:8px;"><span style="color:var(--accent3);">✓</span> Transport pass generation</li>
+          <li style="font-size:0.82rem; color:var(--muted2); display:flex; gap:8px;"><span style="color:var(--accent3);">✓</span> Consumer-facing product verification</li>
+          <li style="font-size:0.82rem; color:var(--muted2); display:flex; gap:8px;"><span style="color:var(--accent3);">✓</span> Multi-department transaction accountability</li>
+        </ul>
+        <div class="project-tags">
+          <span class="tag">Angular</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag purple">NgRx</span>
+          <span class="tag">REST API</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">// PROJECT_02</div>
+        <div class="project-name">Health Management Information System</div>
+        <div class="project-desc">
+          A digital patient data platform enabling doctors to quickly verify patient details via registration number, access medical histories, and reduce treatment delays through efficient data retrieval.
+        </div>
+        <ul style="list-style:none; margin-bottom: 1.25rem; display:flex; flex-direction:column; gap:6px;">
+          <li style="font-size:0.82rem; color:var(--muted2); display:flex; gap:8px;"><span style="color:var(--accent3);">✓</span> Patient verification by registration number</li>
+          <li style="font-size:0.82rem; color:var(--muted2); display:flex; gap:8px;"><span style="color:var(--accent3);">✓</span> Historical medical record access</li>
+          <li style="font-size:0.82rem; color:var(--muted2); display:flex; gap:8px;"><span style="color:var(--accent3);">✓</span> Digital patient tracking integration</li>
+          <li style="font-size:0.82rem; color:var(--muted2); display:flex; gap:8px;"><span style="color:var(--accent3);">✓</span> Reduced treatment delays via fast lookup</li>
+        </ul>
+        <div class="project-tags">
+          <span class="tag">Angular</span>
+          <span class="tag purple">Healthcare</span>
+          <span class="tag">REST API</span>
+          <span class="tag">Bootstrap</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">04 — experience</div>
+    <h2 class="section-title">Work history</h2>
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Angular Developer</div>
+          <div class="exp-company">Oasys Cybernetics Private Ltd — Chennai, India</div>
+        </div>
+        <div>
+          <div class="exp-badge">Dec 2021 – Present</div>
+        </div>
+      </div>
+      <ul class="exp-items">
+        <li>Front-end developer with 3.5 years specializing in Angular — building scalable, responsive, high-performance applications.</li>
+        <li>Proficient in Angular, JavaScript, TypeScript, HTML, CSS, Bootstrap, NgRx state management, and Signals.</li>
+        <li>Skilled in RESTful API integration, performance optimization, and component-driven architecture.</li>
+        <li>Experienced in Agile methodologies, collaborating with cross-functional teams to deliver user-centric solutions.</li>
+        <li>Passionate about modern front-end technologies and continuously improving user experience through clean code.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">05 — contact</div>
+    <h2 class="section-title">Let's connect</h2>
+    <div class="contact-card">
+      <h3>Open to opportunities</h3>
+      <p>Looking for a challenging Front End Developer role where I can contribute my Angular expertise and grow with a great team.</p>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/jaya-prakash-mt" target="_blank" class="contact-link">
+          <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/Jpprakash504" target="_blank" class="contact-link">
+          <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+          GitHub
+        </a>
+        <a href="https://wa.me/919042591469?text=Hi%20Prakash" target="_blank" class="contact-link">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+        <a href="Jayapraksh_3.5 Years_Angular_developer_Resume.pdf" download class="contact-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 9h-2V3H5v18h14V9h-6zm-1 9l-4-4h2.5v-4h3v4H16l-4 4z"/></svg>
+          Resume
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span style="color:var(--accent)">// </span>designed &amp; built by Jaya Prakash M &nbsp;·&nbsp; 2024
+</footer>
+
+</body>
+</html>
